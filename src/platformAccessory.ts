@@ -115,7 +115,9 @@ export class AtombergFanPlatformAccessory {
     const powerState = value === this.platform.Characteristic.Active.ACTIVE;
     const cmdData = {
       'device_id': this.accessory.context.device.device_id,
-      'command': {'power': powerState, 'speed': powerState ? this.fanState.last_recorded_speed : 0},
+      'command': powerState
+      ? { 'power': true, 'speed': this.fanState.last_recorded_speed || 1 }
+      : { 'power': false },
     } as AtombergFanCommandData;
     this.sendDeviceUpdate(cmdData);
   }
